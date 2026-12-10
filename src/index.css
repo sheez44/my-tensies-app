@@ -1,5 +1,16 @@
 :root {
   --background-color: #0B2434;
+  --font-primary: Inter, sans-serif;
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-primary);
 }
 
 body, html {
@@ -18,3 +29,4 @@ body, html {
 body {
   background-color: var(--background-color)
 }
+

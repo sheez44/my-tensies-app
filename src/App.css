@@ -8,4 +8,13 @@ main {
   height: var(--main-size);
   background-color: var(--main-bg-color);
   border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dice-wrapper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px
 }

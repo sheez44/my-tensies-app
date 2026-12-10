@@ -1,11 +1,24 @@
 import './App.css'
+import Die from "./components/Die"
 
 function App() {
   
 
   return (
     <main>
-      <h1>Tensies</h1>
+      <div className="dice-wrapper">
+        
+        <Die number={1} />
+        <Die number={1} />
+        <Die number={1} />
+        <Die number={1} />
+        <Die number={1} />
+        <Die number={1} />
+        <Die number={1} />
+        <Die number={1} />
+        <Die number={1} />
+        <Die number={1} />
+      </div>
     </main>
   )
 }
