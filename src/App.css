@@ -1,0 +1,11 @@
+:root {
+  --main-size: 320px;
+  --main-bg-color: #F5F5F5;
+}
+
+main {
+  width: var(--main-size);
+  height: var(--main-size);
+  background-color: var(--main-bg-color);
+  border-radius: 10px;
+}

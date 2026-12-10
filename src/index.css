@@ -1,0 +1,20 @@
+:root {
+  --background-color: #0B2434;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+body {
+  background-color: var(--background-color)
+}
