@@ -1,9 +1,9 @@
 import "./die.css"
 
-export default function Die({number}) {
-    console.log(number)
+export default function Die({ number, isHeld }) {
+    console.log(isHeld,number)
     return (
-        <button className="die-button">
+        <button className={`die-button ${isHeld ? "held" : ""}`}>
             {number}
         </button>
     )

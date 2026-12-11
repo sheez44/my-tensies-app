@@ -1,6 +1,6 @@
 import './App.css'
 import Die from "./components/Die"
-
+import { nanoid } from 'nanoid'
 import {useState} from 'react'
 
 function App() {
@@ -9,15 +9,21 @@ function App() {
 
   function generateAllNewDice(amount) {
     return Array.from({ length: amount }, () =>
-      Math.ceil(Math.random() * 6)
+      ({ 
+        
+        value: Math.ceil(Math.random() * 6),
+        isHeld: false,
+        id: nanoid()
+      })
     );
   }
 
   function rollDice() {
     setDice(generateAllNewDice(10))
+    console.log(dice)
   }
-  
-  const diceElements = dice.map((number, index) => <Die number={number} key={index} ></Die>)
+
+  const diceElements = dice.map(dieObj => <Die isHeld={dieObj.isHeld} number={dieObj.value} key={dieObj.id} ></Die>)
 
   return (
     <main>
