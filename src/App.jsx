@@ -7,23 +7,38 @@ function App() {
   
   const [dice, setDice] = useState(generateAllNewDice(10))
 
+
   function generateAllNewDice(amount) {
-    return Array.from({ length: amount }, () =>
-      ({ 
-        
+
+      return Array.from({ length: amount }, () => ({
         value: Math.ceil(Math.random() * 6),
         isHeld: false,
         id: nanoid()
+    }))
+  }
+
+  function rollDice() {    
+    setDice(prevDice => (prevDice.map(die => !die.isHeld ? ({...die, value:  Math.ceil(Math.random() * 6)}) : die)))
+  }
+
+  function hold(id) {
+
+    setDice(prevDie => {
+      return prevDie.map(die => {
+      
+        if(die.id === id) {
+          return {
+            ...die,
+            isHeld: !die.isHeld
+          }
+        } 
+        return die
       })
-    );
+    })
+    
   }
 
-  function rollDice() {
-    setDice(generateAllNewDice(10))
-    console.log(dice)
-  }
-
-  const diceElements = dice.map(dieObj => <Die isHeld={dieObj.isHeld} number={dieObj.value} key={dieObj.id} ></Die>)
+  const diceElements = dice.map(dieObj => <Die isHeld={dieObj.isHeld} number={dieObj.value} key={dieObj.id} hold={() => hold(dieObj.id)}></Die>)
 
   return (
     <main>
