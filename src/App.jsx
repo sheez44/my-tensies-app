@@ -5,7 +5,7 @@ import {useState} from 'react'
 
 function App() {
   
-  const [dice, setdice] = useState(generateAllNewDice(10))
+  const [dice, setDice] = useState(generateAllNewDice(10))
 
   function generateAllNewDice(amount) {
     return Array.from({ length: amount }, () =>
@@ -13,6 +13,10 @@ function App() {
     );
   }
 
+  function rollDice() {
+    setDice(generateAllNewDice(10))
+  }
+  
   const diceElements = dice.map((number, index) => <Die number={number} key={index} ></Die>)
 
   return (
@@ -22,6 +26,7 @@ function App() {
         {diceElements}
         
       </div>
+      <button className="roll-button" onClick={rollDice}>Roll</button>
     </main>
   )
 }

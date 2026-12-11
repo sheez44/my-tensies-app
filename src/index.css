@@ -30,3 +30,10 @@ body {
   background-color: var(--background-color)
 }
 
+button {
+  cursor: pointer;
+  font-weight: 700;
+  font-family: var(--font-primary);
+  border-radius: 4px;
+  border: none;
+}
