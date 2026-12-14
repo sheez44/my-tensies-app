@@ -2,12 +2,15 @@ import './App.css'
 import Die from "./components/Die"
 import { nanoid } from 'nanoid'
 import {useState} from 'react'
+import { useWindowSize } from 'react-use'
+import Confetti from 'react-confetti'
 
 function App() {
   
-  const [dice, setDice] = useState(generateAllNewDice(10))
+  const [dice, setDice] = useState(() => generateAllNewDice(10))
 
   const gameWon = dice.every(die => die.isHeld && die.value === dice[0].value)
+  const { width, height } = useWindowSize()
 
   function generateAllNewDice(amount) {
 
@@ -50,7 +53,11 @@ function App() {
         {diceElements}
         
       </div>
-      <button className="roll-button" onClick={rollDice}>{gameWon ? 'New Game' : Roll}</button>
+      <button className="roll-button" onClick={rollDice}>{gameWon ? 'New Game' : 'Roll'}</button>
+      {gameWon &&<Confetti
+      width={width}
+      height={height}
+    />}
     </main>
   )
 }
