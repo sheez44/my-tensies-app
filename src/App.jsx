@@ -16,17 +16,15 @@ function App() {
   const gameWon = dice.every(die => die.isHeld && die.value === dice[0].value)
   const { width, height } = useWindowSize()
   
-    const {
-      seconds,
-      minutes,
-      isRunning,
-      start,
-      pause,
-      reset,
-    } = useStopwatch({ autoStart: false, interval: 20 })
+  const {
+    seconds,
+    minutes,
+    isRunning,
+    start,
+    pause,
+    reset,
+  } = useStopwatch({ autoStart: false, interval: 20 })
   
-
-
   function generateAllNewDice(amount) {
 
       return Array.from({ length: amount }, () => ({
